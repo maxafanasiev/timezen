@@ -217,7 +217,7 @@ struct HomeView: View {
                 ($0.startDate ?? .distantPast) > ($1.startDate ?? .distantPast)
             }
             let total = entries.reduce(0) { $0 + ($1.duration ?? 0) }
-            return DayGroup(id: day, label: SolidTimeFormatters.dayLabel(day), entries: entries, totalSeconds: total)
+            return DayGroup(id: day, label: SolidTimeFormatters.dayLabel(day, calendar: cal), entries: entries, totalSeconds: total)
         }
     }
 
@@ -341,8 +341,8 @@ struct EntryRow: View {
                 }
 
                 if let startDate = entry.startDate {
-                    let endText = entry.endDate.map { " – \(SolidTimeFormatters.clock($0))" } ?? ""
-                    Text("\(SolidTimeFormatters.clock(startDate))\(endText)")
+                    let endText = entry.endDate.map { " – \(SolidTimeFormatters.clock($0, in: state.calendar.timeZone))" } ?? ""
+                    Text("\(SolidTimeFormatters.clock(startDate, in: state.calendar.timeZone))\(endText)")
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
