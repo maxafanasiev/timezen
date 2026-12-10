@@ -1,2 +1,1 @@
-- Separate Task row on the timer screen and in entry editing, so picking a task no longer means scrolling through the whole project list.
-- In the project picker, tasks of the selected project now show at the top.
+- Fixed history showing entries under the wrong day, and with shifted times, when the profile timezone differs from the device timezone.
