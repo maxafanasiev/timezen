@@ -66,29 +66,22 @@ enum SolidTimeFormatters {
         return "\(s)s"
     }
 
-    private static let timeOfDay: DateFormatter = {
+    static func clock(_ date: Date, in zone: TimeZone = .current) -> String {
         let f = DateFormatter()
         f.locale = .autoupdatingCurrent
         f.timeStyle = .short
         f.dateStyle = .none
-        return f
-    }()
-
-    static func clock(_ date: Date) -> String {
-        timeOfDay.string(from: date)
+        f.timeZone = zone
+        return f.string(from: date)
     }
 
-    private static let dayHeader: DateFormatter = {
+    static func dayLabel(_ date: Date, calendar cal: Calendar) -> String {
+        if cal.isDateInToday(date) { return "Today" }
+        if cal.isDateInYesterday(date) { return "Yesterday" }
         let f = DateFormatter()
         f.locale = .autoupdatingCurrent
         f.dateFormat = "EEEE, d MMM"
-        return f
-    }()
-
-    static func dayLabel(_ date: Date) -> String {
-        let cal = Calendar.current
-        if cal.isDateInToday(date) { return "Today" }
-        if cal.isDateInYesterday(date) { return "Yesterday" }
-        return dayHeader.string(from: date)
+        f.timeZone = cal.timeZone
+        return f.string(from: date)
     }
 }
